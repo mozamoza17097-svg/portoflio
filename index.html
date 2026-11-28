@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أعمالنا | Fokus Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F7;--surface:#fff;--ink:#14171F;--mute:#5B6272;--line:#D9DDE6;--accent:#0A62C9;--on-accent:#fff;--hi:#0A62C9;--on-hi:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05070B;--surface:#0E131B;--ink:#F3F6FB;--mute:#9AA6B8;--line:#1F2733;--accent:#2F8CFF;--on-accent:#05070B;--hi:#0A74E8;--on-hi:#fff}}
+:root[data-theme="dark"]{--bg:#05070B;--surface:#0E131B;--ink:#F3F6FB;--mute:#9AA6B8;--line:#1F2733;--accent:#2F8CFF;--on-accent:#05070B;--hi:#0A74E8;--on-hi:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:"Orbitron","Cairo",sans-serif;font-weight:900;font-size:18px;letter-spacing:.04em}
+.cta{background:var(--accent);color:var(--on-accent);text-decoration:none;padding:8px 18px;border-radius:999px;font-weight:600;font-size:15px}
+.hero{padding:48px 0 36px}
+.hero h1{font-size:clamp(34px,8vw,68px);line-height:1.2;font-weight:900;margin:0 0 16px;max-width:14em}
+.hero p{color:var(--mute);font-size:18px;max-width:30em;margin:0}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-size:28px;font-weight:900}
+.stats span{color:var(--mute);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 16px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card{display:block;text-decoration:none;color:inherit}
+.thumb{aspect-ratio:9/16;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.thumb svg{width:56px;height:56px}
+.thumb small{position:absolute;bottom:8px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:0 8px;border-radius:4px}
+.card:hover .thumb svg,.card:focus-visible .thumb svg{transform:scale(1.12)}
+.thumb svg{transition:transform .15s}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px}
+.card h3{margin:10px 0 0;font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.about{margin:64px 0 0;padding:36px 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.about h2{margin:0;font-size:28px;font-weight:900}
+.about p{margin:0;color:var(--mute);max-width:36em}
+.contact{margin:12px 0 48px;background:var(--hi);color:var(--on-hi);border-radius:14px;padding:28px 24px}
+.contact h2{margin:0 0 6px;font-size:26px;font-weight:900}
+.contact a{color:var(--on-hi);font-weight:900;font-size:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" dir="ltr"><span style="color:var(--accent)">FOKUS</span> STUDIO</div><a class="cta" href="#contact">كلمونا</a></header>
+
+<section class="hero">
+<h1>فيديوهات إعلانية الناس بتشوفها للآخر</h1>
+<p>بنصور ونمنتج حملات إعلانية لبراندات بتدور على نتيجة حقيقية، من الفكرة لحد التسليم.</p>
+<div class="stats">
+<div><b>1500+</b><span>فيديو اتنفذ</span></div>
+<div><b>300+</b><span>براند اشتغلنا معاه</span></div>
+<div><b>8 سنين</b><span>خبرة في السوق</span></div>
+</div>
+</section>
+
+<section aria-label="أعمالنا">
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="about">
+<h2>إزاي بنشتغل</h2>
+<p>بنبدأ بهدف الحملة والجمهور، نكتب السيناريو، نصور ونمنتج، وبعدها نسلّم نسخ جاهزة لكل منصة: تلفزيون، يوتيوب، وسوشيال ميديا.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>عندك حملة جاية؟</h2>
+<a href="mailto:fokus8505@gmail.com">fokus8505@gmail.com</a>
+</section>
+</div>
+
+<script>
+// عدّلوا القائمة دي: ضيفوا لينك اليوتيوب في url
+var works=[
+{title:"حملة رمضان",client:"براند مشروبات",cat:"إعلان تلفزيوني",len:"0:45",url:"",c:"#2B45FF"},
+{title:"إطلاق منتج جديد",client:"شركة إلكترونيات",cat:"إعلان رقمي",len:"1:10",url:"",c:"#E5484D"},
+{title:"ريلز العروض",client:"سلسلة مطاعم",cat:"سوشيال ميديا",len:"0:20",url:"",c:"#12805C"},
+{title:"فيلم تعريفي بالشركة",client:"شركة عقارات",cat:"فيلم تعريفي",len:"2:30",url:"",c:"#7A3FF2"},
+{title:"إعلان العودة للمدارس",client:"براند ملابس",cat:"إعلان تلفزيوني",len:"0:30",url:"",c:"#C2570C"},
+{title:"سلسلة تيك توك",client:"تطبيق توصيل",cat:"سوشيال ميديا",len:"0:15",url:"",c:"#0B7285"}
+];
+var ids=["CFAbzHxBrNE","rTQ_cYFqDPk","prBBdkUj1Cg","OxzUQinZnWE","AINDd7DovlM","sw3G9u-hB9g","QOutErimqSU","RRiNlYb3_6s","D4RUq5jniNE","YcbjHhZNFeQ","cYJwLTw1FSY","QZe_NHsbWVc","D0zLbijJDU8","4dZeEZMaMjA","mF3_vQ2VVc4","DQPeAdZxcg0","BeUuD7k2K8g","SA2PZzxOmsY","Jx3oFXeAESc","oa24nNM3Hfg","eyR8SOMMqxw","aJWIk0ZMGy4","c-lWrQ7J7vk"];
+var pal=["#0A62C9","#E5484D","#12805C","#7A3FF2","#C2570C","#0B7285"];
+works=ids.map(function(id,i){return {title:"فيديو "+(i+1),client:"",cat:"فيديو قصير",len:"",url:"https://youtube.com/shorts/"+id,c:pal[i%6]}});
+var cats=["الكل"].concat(works.map(function(w){return w.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var grid=document.getElementById("grid"),fl=document.getElementById("filters");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(cat){
+grid.innerHTML=works.filter(function(w){return cat==="الكل"||w.cat===cat}).map(function(w){
+var href=w.url?' href="'+esc(w.url)+'" target="_blank" rel="noopener"':' href="#contact"';
+return '<a class="card"'+href+'><div class="thumb" style="background:'+w.c+'"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#fff" fill-opacity=".92"/><path d="M23 18l17 10-17 10z" fill="'+w.c+'"/></svg>'+(w.len?'<small>'+esc(w.len)+'</small>':'')+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.client?w.client+' - '+w.cat:w.cat)+'</p></a>';
+}).join("");
+}
+if(cats.length<3)fl.style.display="none";
+cats.forEach(function(c,i){
+var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",i===0);
+b.onclick=function(){[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});render(c)};
+fl.appendChild(b);
+});
+render("الكل");
+</script>
+</body>
+</html>
