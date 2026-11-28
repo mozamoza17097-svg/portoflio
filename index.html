@@ -43,6 +43,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .contact{margin:12px 0 48px;background:var(--hi);color:var(--on-hi);border-radius:14px;padding:28px 24px}
 .contact h2{margin:0 0 6px;font-size:26px;font-weight:900}
 .contact a{color:var(--on-hi);font-weight:900;font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{height:min(86vh,720px);aspect-ratio:9/16;max-width:100%}
+.modal iframe{width:100%;height:100%;border:0;border-radius:12px;background:#000}
+.modal .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:28px;line-height:1;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -76,6 +81,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 </section>
 </div>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="تشغيل الفيديو"><button class="x" id="close" aria-label="إغلاق">&times;</button><div class="box" id="box"></div></div>
 <script>
 // عدّلوا القائمة دي: ضيفوا لينك اليوتيوب في url
 var works=[
@@ -95,7 +101,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function render(cat){
 grid.innerHTML=works.filter(function(w){return cat==="الكل"||w.cat===cat}).map(function(w){
 var href=w.url?' href="'+esc(w.url)+'" target="_blank" rel="noopener"':' href="#contact"';
-return '<a class="card"'+href+'><div class="thumb" style="background:'+w.c+'">'+(w.id?'<img src="https://i.ytimg.com/vi/'+w.id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">':'')+'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#fff" fill-opacity=".92"/><path d="M23 18l17 10-17 10z" fill="'+w.c+'"/></svg>'+(w.len?'<small>'+esc(w.len)+'</small>':'')+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.client?w.client+' - '+w.cat:w.cat)+'</p></a>';
+return '<a class="card"'+(w.id?' data-id="'+esc(w.id)+'"':'')+href+'><div class="thumb" style="background:'+w.c+'">'+(w.id?'<img src="https://i.ytimg.com/vi/'+w.id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">':'')+'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#fff" fill-opacity=".92"/><path d="M23 18l17 10-17 10z" fill="'+w.c+'"/></svg>'+(w.len?'<small>'+esc(w.len)+'</small>':'')+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.client?w.client+' - '+w.cat:w.cat)+'</p></a>';
 }).join("");
 }
 if(cats.length<3)fl.style.display="none";
@@ -105,6 +111,17 @@ b.onclick=function(){[].forEach.call(fl.children,function(x){x.setAttribute("ari
 fl.appendChild(b);
 });
 render("الكل");
+var modal=document.getElementById("modal"),box=document.getElementById("box");
+function openV(id){box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="video"></iframe>';modal.classList.add("on")}
+function closeV(){modal.classList.remove("on");box.innerHTML=""}
+grid.addEventListener("click",function(e){
+if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+var a=e.target.closest(".card");if(!a||!a.dataset.id)return;
+e.preventDefault();openV(a.dataset.id);
+});
+document.getElementById("close").onclick=closeV;
+modal.addEventListener("click",function(e){if(e.target===modal)closeV()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeV()});
 </script>
 </body>
 </html>
