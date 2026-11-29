@@ -43,6 +43,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .contact{margin:12px 0 48px;background:var(--hi);color:var(--on-hi);border-radius:14px;padding:28px 24px}
 .contact h2{margin:0 0 6px;font-size:26px;font-weight:900}
 .contact a{color:var(--on-hi);font-weight:900;font-size:20px}
+.sec{grid-column:1/-1;margin:26px 0 0;font-size:24px;font-weight:900;border-inline-start:5px solid var(--accent);padding-inline-start:12px}
+.sec:first-child{margin-top:0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.on{display:flex}
 .modal .box{height:min(86vh,720px);aspect-ratio:9/16;max-width:100%}
@@ -77,7 +79,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 
 <section class="contact" id="contact">
 <h2>عندك حملة جاية؟</h2>
-<a href="mailto:fokus8505@gmail.com">fokus8505@gmail.com</a>
+<a href="tel:+201016434268" dir="ltr">01016434268</a>
 </section>
 </div>
 
@@ -95,13 +97,16 @@ var works=[
 var ids=["CFAbzHxBrNE","rTQ_cYFqDPk","prBBdkUj1Cg","OxzUQinZnWE","AINDd7DovlM","sw3G9u-hB9g","QOutErimqSU","RRiNlYb3_6s","D4RUq5jniNE","YcbjHhZNFeQ","cYJwLTw1FSY","QZe_NHsbWVc","D0zLbijJDU8","4dZeEZMaMjA","mF3_vQ2VVc4","DQPeAdZxcg0","BeUuD7k2K8g","SA2PZzxOmsY","Jx3oFXeAESc","oa24nNM3Hfg","eyR8SOMMqxw","aJWIk0ZMGy4","c-lWrQ7J7vk"];
 var pal=["#0A62C9","#E5484D","#12805C","#7A3FF2","#C2570C","#0B7285"];
 works=ids.map(function(id,i){return {title:"فيديو "+(i+1),client:"",cat:"فيديو قصير",len:"",id:id,url:"https://youtube.com/shorts/"+id,c:pal[i%6]}});
+var studioIds=["lK4bukhXIns","okJg8gVzQsE","LdKKFrG4TNo","Oa8pp8-frNk","7B3gEuHOoJ0","rAs9-N4Cpf4","jl8NJbvXleE","uidLNXVqIIk","uphD5SgFSjM","vYkrm2FmZoU","VTwErwrxcJU","yyLjF4zFDCY"];
+function mk(list,cat){return list.map(function(id,i){return {title:"فيديو "+(i+1),client:"",cat:cat,len:"",id:id,url:"https://youtube.com/shorts/"+id,c:pal[i%6]}})}
+works=mk(studioIds,"داخل الاستوديو").concat(mk(ids,"خارج الاستوديو"));
 var cats=["الكل"].concat(works.map(function(w){return w.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
 var grid=document.getElementById("grid"),fl=document.getElementById("filters");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function render(cat){
-grid.innerHTML=works.filter(function(w){return cat==="الكل"||w.cat===cat}).map(function(w){
+grid.innerHTML=works.filter(function(w){return cat==="الكل"||w.cat===cat}).map(function(w,i,arr){var head=(i===0||arr[i-1].cat!==w.cat)?'<h2 class="sec">'+esc(w.cat)+'</h2>':'';
 var href=w.url?' href="'+esc(w.url)+'" target="_blank" rel="noopener"':' href="#contact"';
-return '<a class="card"'+(w.id?' data-id="'+esc(w.id)+'"':'')+href+'><div class="thumb" style="background:'+w.c+'">'+(w.id?'<img src="https://i.ytimg.com/vi/'+w.id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">':'')+'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#fff" fill-opacity=".92"/><path d="M23 18l17 10-17 10z" fill="'+w.c+'"/></svg>'+(w.len?'<small>'+esc(w.len)+'</small>':'')+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.client?w.client+' - '+w.cat:w.cat)+'</p></a>';
+return head+'<a class="card"'+(w.id?' data-id="'+esc(w.id)+'"':'')+href+'><div class="thumb" style="background:'+w.c+'">'+(w.id?'<img src="https://i.ytimg.com/vi/'+w.id+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">':'')+'<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#fff" fill-opacity=".92"/><path d="M23 18l17 10-17 10z" fill="'+w.c+'"/></svg>'+(w.len?'<small>'+esc(w.len)+'</small>':'')+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.client?w.client+' - '+w.cat:w.cat)+'</p></a>';
 }).join("");
 }
 if(cats.length<3)fl.style.display="none";
